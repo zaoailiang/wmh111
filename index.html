@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 移动端自适应核心标签 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王梦涵 | 个人主页</title>
+    <style>
+        /* 全局样式重置，清除浏览器默认边距 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        /* 页面基础底色 浅蓝白主题 */
+        body {
+            background-color: #f6fbff;
+            color: #333;
+            line-height: 1.7;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        /* 容器统一宽度，居中排版 */
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ========== 顶部导航栏 ========== */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(120, 180, 240, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #4096ff;
+        }
+        .nav-list {
+            display: flex;
+            gap: 36px;
+        }
+        .nav-list li a {
+            font-size: 15px;
+            color: #555;
+            transition: color 0.3s ease;
+        }
+        .nav-list li a:hover {
+            color: #4096ff;
+        }
+        /* 移动端导航隐藏，简单适配 */
+        @media (max-width: 768px) {
+            .nav-list {
+                gap: 16px;
+            }
+            .logo {
+                font-size: 18px;
+            }
+            .nav-list li a {
+                font-size: 13px;
+            }
+        }
+
+        /* ========== 通用区块样式 ========== */
+        section {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            color: #2c5282;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 3px;
+            background-color: #74b9ff;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+        }
+
+        /* ========== 个人简介区块 ========== */
+        .about-box {
+            background: #fff;
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 3px 12px rgba(116, 185, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background-color: #cce5ff;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #4096ff;
+        }
+        .about-text h3 {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+        .about-text p {
+            color: #5a5a5a;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        /* 手机端简介改为上下排版 */
+        @media (max-width: 768px) {
+            .about-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+            }
+            .avatar {
+                width: 140px;
+                height: 140px;
+            }
+        }
+
+        /* ========== 技能展示区块 ========== */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .skill-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(116, 185, 255, 0.08);
+            transition: transform 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-6px);
+        }
+        .skill-card h4 {
+            font-size: 18px;
+            color: #2c5282;
+            margin-bottom: 12px;
+        }
+        .skill-desc {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ========== 项目作品区块 ========== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        .project-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(116, 185, 255, 0.08);
+        }
+        .project-img {
+            height: 160px;
+            background-color: #e6f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4096ff;
+            font-size: 16px;
+        }
+        .project-info {
+            padding: 20px;
+        }
+        .project-info h4 {
+            font-size: 17px;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        .project-info p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* ========== 联系方式区块 ========== */
+        .contact-box {
+            background: #fff;
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 3px 12px rgba(116, 185, 255, 0.1);
+            text-align: center;
+        }
+        .contact-item {
+            margin: 16px 0;
+            font-size: 16px;
+            color: #444;
+        }
+        .contact-item span {
+            color: #4096ff;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+
+        /* ========== 页脚 ========== */
+        footer {
+            background-color: #e6f2ff;
+            padding: 24px 0;
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">王梦涵 · 个人主页</div>
+            <ul class="nav-list">
+                <li><a href=" ">关于我</a ></li>
+                <li><a href="#skill">专业技能</a ></li>
+                <li><a href="#project">项目作品</a ></li>
+                <li><a href="#contact">联系我</a ></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 个人简介区域 -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-box">
+                <!-- 头像占位 -->
+                <div class="avatar">涵</div>
+                <div class="about-text">
+                    <h3>王梦涵 | 计算机应用技术大一学生</h3>
+                    <p>大家好！我是一名女生，目前就读于专科院校计算机应用技术专业，刚步入大学一年级。</p >
+                    <p>从小对数码、网页设计、程序开发抱有浓厚兴趣，性格细心耐心，喜欢钻研前端页面、简单程序逻辑。课余时间自学HTML/CSS，尝试制作静态网页，同时学习Python基础语法。</p >
+                    <p>在校积极参与信息技术社团，参与班级PPT、校园简易宣传页面制作，希望通过持续练习提升代码能力，未来朝着前端开发、UI交互方向深耕。</p >
+                    <p>爱好：阅读技术书籍、手绘设计稿、剪辑短视频、慢跑。</p >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能展示区域 -->
+    <section id="skill" style="background: #fff;">
+        <div class="container">
+            <h2 class="section-title">专业技能</h2>
+            <div class="skill-grid">
+                <div class="skill-card">
+                    <h4>前端基础</h4>
+                    <p class="skill-desc">熟练掌握HTML、CSS，能独立制作自适应静态页面，会基础Flex/Grid布局，熟悉浅蓝清新类页面配色设计。</p >
+                </div>
+                <div class="skill-card">
+                    <h4>Python编程</h4>
+                    <p class="skill-desc">掌握Python基础语法、循环判断、简单列表字典操作，可编写简易计算器、文本处理小脚本。</p >
+                </div>
+                <div class="skill-card">
+                    <h4>办公软件</h4>
+                    <p class="skill-desc">精通Word文档排版、Excel数据基础处理、PPT可视化设计，擅长制作科技风演示文稿。</p >
+                </div>
+                <div class="skill-card">
+                    <h4>设计基础</h4>
+                    <p class="skill-desc">具备基础审美，会简单配色、页面排版，能手绘简易原型草图，了解网页基础交互逻辑。</p >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目作品区域 -->
+    <section id="project">
+        <div class="container">
+            <h2 class="section-title">项目作品</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img">个人静态网页</div>
+                    <div class="project-info">
+                        <h4>个人介绍单页网站</h4>
+                        <p>使用纯HTML+CSS制作，自适应手机电脑，浅蓝清新风格，包含导航、简介、技能、联系模块，本次作业成品。</p >
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">Python小工具</div>
+                    <div class="project-info">
+                        <h4>简易文本统计工具</h4>
+                        <p>大一课程作业，Python实现，可统计文本字数、字符、行数，支持导出统计结果到txt文件。</p >
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">校园宣传PPT</div>
+                    <div class="project-info">
+                        <h4>校园信息技术社团宣传PPT</h4>
+                        <p>负责排版与配色设计，简约蓝色主题，用于社团招新宣讲，获得社团学长学姐好评。</p >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式区域 -->
+    <section id="contact" style="background: #fff;">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <div class="contact-box">
+                <div class="contact-item"><span>姓名：</span>王梦涵</div>
+                <div class="contact-item"><span>专业：</span>计算机应用技术（大一）</div>
+                <div class="contact-item"><span>邮箱：</span>menghan_wang@student.com</div>
+                <div class="contact-item"><span>学习平台：</span>CSDN、B站前端自学频道</div>
+                <div class="contact-item"><span>学习目标：</span>夯实前端基础，掌握JavaScript，独立完成完整网站开发</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>© 2026 王梦涵 个人主页 | 纯HTML+CSS制作 学生课程作业</p >
+        </div>
+    </footer>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
